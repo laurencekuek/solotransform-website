@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 One-Number Goal Planner</title>
+<link rel="canonical" href="https://solotransform.com/tools/goal-planner/">
+<meta name="description" content="Free 2027 goal planner. Five short steps: clear your head, pick one goal with one number and one date, get a weekly pace and quarterly checkpoints, find your likely mindset wall, and keep a plan card as an image and calendar dates.">
+<meta property="og:title" content="2027 One-Number Goal Planner | SoloTRANSFORM">
+<meta property="og:description" content="One goal, one number, one date. Free, no sign-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#FF5500;--ink:#1E1E1B;--paper:#FAFAF7;--line:#E2DED5;--soft:#6b6a64;--card:#fff;--tint:#fff0e8}
+@media(prefers-color-scheme:dark){:root{--ink:#F2F1EC;--paper:#171715;--line:#34332f;--soft:#a7a59d;--card:#21211e;--tint:#3a2418;color-scheme:dark}}
+*{box-sizing:border-box}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.6;font-style:italic}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:28px 16px 56px}
+.brand{font-weight:500;letter-spacing:.02em;font-size:14px;display:flex;align-items:center;gap:10px}
+.brand img{width:30px;height:30px;border-radius:0;display:block}
+h1{font-weight:500;font-size:clamp(30px,6vw,46px);line-height:1.08;margin:14px 0 10px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:18px;color:var(--soft);margin:0 0 18px;max-width:60ch}
+.stepbar{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 22px}
+.steps{display:flex;gap:6px 24px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.steps li{position:relative}
+.steps li:not(:last-child)::after{content:"\2192";position:absolute;right:-18px;top:50%;transform:translateY(-52%);color:var(--soft);font-weight:600}
+#clr,#addDump,#copy,#print,#png,#ics,#again{font-size:13px;font-weight:400;padding:4px 10px;border-radius:8px}
+.steps li{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--soft)}
+.steps li.done{border-color:var(--acc);color:var(--acc)}
+section.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.sh b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+h2{font-size:21px;font-weight:500;margin:0}
+.why{color:var(--soft);font-size:14.5px;margin:2px 0 14px}
+label{font-size:13px;font-weight:600;display:block;margin-bottom:4px}
+input,select,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row>div{min-width:0}
+input[type=date]{min-width:0;max-width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.dump{display:grid;gap:8px}
+.di{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+.del{all:unset;cursor:pointer;color:var(--soft);font-size:20px;line-height:1;width:28px;height:28px;text-align:center;border-radius:8px}
+.del:hover{background:var(--tint);color:var(--acc)}
+.del:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:8px 10px;color:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#fff}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;font-weight:500;font-size:15px;border-radius:10px;padding:10px 16px;background:var(--acc);color:#fff;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+#go2,.nx{font-size:13px;font-weight:400;padding:4px 10px;border-radius:8px;color:#fff}
+.nx[hidden],.note[hidden]{display:none}
+#gNote{margin:0 0 12px}
+.nxrow{margin-top:12px}
+.note b{font-weight:500}
+.note{font-size:14px;background:var(--tint);border-radius:10px;padding:10px 12px;margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:6px}
+.num{border:1px solid var(--line);border-radius:12px;padding:12px}
+.num small{display:block;font-size:12px;color:var(--soft)}
+.num b{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.num.hi{border-color:var(--acc);background:var(--tint)}
+svg.path{width:100%;height:auto;display:block;margin-top:14px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.sc{display:flex;gap:4px}
+.sc button{all:unset;cursor:pointer;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);text-align:center;line-height:34px;font-weight:600;font-size:14px}
+.sc button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.scale{display:flex;justify-content:flex-end;gap:12px;font-size:12px;color:var(--soft)}
+.wall{border-left:4px solid var(--acc);padding:10px 14px;margin-top:14px;background:var(--tint);border-radius:0 10px 10px 0}
+.wall h3{margin:0 0 4px;font-size:16px;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.card{border:2px solid var(--ink);border-radius:18px;padding:22px;background:var(--card);position:relative}
+.card .tag{position:absolute;top:-12px;left:18px;background:var(--acc);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;padding:2px 10px;border-radius:99px}
+.card p.big{font-size:21px;line-height:1.4;margin:6px 0 14px;text-wrap:pretty}
+.card p.big b{color:var(--acc);font-weight:500}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.card dt{color:var(--soft)}
+.card dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cta{margin-top:22px;background:var(--ink);color:var(--paper);border-radius:18px;padding:22px}
+.cta h2{color:var(--paper)}
+.cta p{margin:6px 0 14px;opacity:.85}
+footer{margin-top:26px;font-size:13px;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:560px){.q{grid-template-columns:minmax(0,1fr)}.scale{justify-content:flex-start}}
+@media print{body{background:#fff;color:#000}main>*:not(#s5){display:none!important}#s5{border:0;padding:0}#s5 .acts,#s5 .sh,#s5 .why{display:none}}
+@media(prefers-reduced-motion:no-preference){.sc button,.seg button{transition:background .12s}}
+</style></head><body><main>
+<div class="brand"><img src="data:image/png;base64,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" alt="sT logo" width="30" height="30">SoloTRANSFORM · Free tool</div>
+<h1>One goal. One number. <em>One date.</em></h1>
+<p class="lede">Most 2027 plans fail before January ends. The goal is fine. The plan has no number, no pace and no idea what will stop you. Five short steps fix that. It takes about 10 minutes.</p>
+<div class="stepbar"><ol class="steps" id="steps"><li>1 Clear</li><li>2 Target</li><li>3 Pace</li><li>4 Wall</li><li>5 Plan card</li></ol><button type="button" class="btn ghost" id="clr">Clear all</button></div>
+
+<section class="st" id="s1" aria-labelledby="h1s">
+  <div class="sh"><b>1</b><h2 id="h1s">Clear your head</h2></div>
+  <p class="why">Write down everything you want from 2027. Do not filter. Then keep only what is worth your time. A full head picks the wrong goal.</p>
+  <div class="dump" id="dump"></div>
+  <div class="acts"><button type="button" class="btn ghost" id="addDump">+ Add a line</button></div>
+  <div class="note" id="dumpNote" aria-live="polite"></div>
+  <div class="nxrow"><button type="button" class="btn nx" data-go="s2" hidden>Go to step 2</button></div>
+</section>
+
+<section class="st" id="s2" aria-labelledby="h2s">
+  <div class="sh"><b>2</b><h2 id="h2s">Set the target</h2></div>
+  <p class="why">A goal without a number is a wish. Pick the one number that shows you got there.</p>
+  <div class="row"><div style="grid-column:1/-1"><label for="goal">My one goal for 2027</label><input id="goal" placeholder="Earn from my skill on the side"></div></div>
+  <div class="note" id="gNote" aria-live="polite" hidden></div>
+  <div class="row">
+    <div><label for="unit">Measured in (one word)</label><input id="unit" placeholder="dollars"></div>
+    <div><label for="now">Where I am now</label><input id="now" type="number" inputmode="decimal" value="0"></div>
+    <div><label for="target">Target number</label><input id="target" type="number" inputmode="decimal" value="0"></div>
+  </div>
+  <div class="row">
+    <div><label for="start">Start date</label><input id="start" type="date" value="2027-01-01"></div>
+    <div><label for="end">Deadline</label><input id="end" type="date" value="2027-12-31"></div>
+  </div>
+  <div class="note" id="tNote"></div>
+  <div class="nxrow"><button type="button" class="btn nx" data-go="s3" hidden>Go to step 3</button></div>
+</section>
+
+<section class="st" id="s3" aria-labelledby="h3s">
+  <div class="sh"><b>3</b><h2 id="h3s">Work out the pace</h2></div>
+  <p class="why">A big goal is many small steps. Here is the size of each step, if you move at an even pace.</p>
+  <div class="nums" id="nums"></div>
+  <svg class="path" id="path" viewBox="0 0 640 200" role="img" aria-label="Path from now to the target with four checkpoints"></svg>
+  <div class="row" style="margin-top:12px"><div style="grid-column:1/-1"><label for="step">My first small step this week</label><input id="step" placeholder="List down all the people who can contribute or pay to make this happen"></div></div>
+  <div class="nxrow"><button type="button" class="btn nx" data-go="s4" hidden>Go to step 4</button></div>
+</section>
+
+<section class="st" id="s4" aria-labelledby="h4s">
+  <div class="sh"><b>4</b><h2 id="h4s">Find your wall</h2></div>
+  <p class="why">Plans rarely fail on effort. They hit a wall in the head. Rate each line from 1 (not me) to 5 (very me).</p>
+  <div class="scale" aria-hidden="true"><span>1 not me</span><span>5 very me</span></div>
+  <div id="qs"></div>
+  <div id="wallOut"></div>
+  <div class="nxrow"><button type="button" class="btn nx" data-go="s5" hidden>Go to step 5</button></div>
+</section>
+
+<section class="st" id="s5" aria-labelledby="h5s">
+  <div class="sh"><b>5</b><h2 id="h5s">Your plan card</h2></div>
+  <p class="why">This card is your promise to yourself. Keep it. Print it, save it as an image, or put the review dates in your calendar. Then read it once more and ask: am I ready to commit to this? If yes, start this week.</p>
+  <div class="card"><span class="tag">MY 2027</span>
+    <p class="big" id="pcText"></p>
+    <dl id="pcList"></dl>
+  </div>
+  <div class="acts"><span class="why" style="margin:0;align-self:center;font-size:13px;letter-spacing:.04em">MY PLAN</span><button type="button" class="btn" id="copy">Copy text</button><button type="button" class="btn ghost" id="print">Print</button><button type="button" class="btn ghost" id="png">Download image</button><button type="button" class="btn ghost" id="ics">Add review dates</button><button type="button" class="btn ghost" id="again">Start again</button><span id="copied" role="status" class="why" style="margin:0;align-self:center"></span></div>
+</section>
+
+<aside class="cta" aria-labelledby="ctah">
+  <h2 id="ctah">Want help past January?</h2>
+  <p>Each week, Skills to Solo Income takes one problem, shows the smart way through it, and gives you one move. Free, by email.</p>
+  <a class="btn" href="https://solotransform.beehiiv.com/subscribe?utm_source=goal-planner" target="_blank" rel="noopener">Get the weekly issue</a>
+</aside>
+
+<footer>Made by SoloTRANSFORM. Free tool, version 1. Your answers stay in this browser only. The pace assumes even progress; real progress is rarely even, so use the checkpoints as a guide, not a test.</footer>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>{const a=Math.abs(n);return (Math.round(n*(a<10?10:1))/(a<10?10:1)).toLocaleString('en-US')};
+
+/* Step 1: brain dump */
+let dump=store.get('gp-dump',[{t:'',k:'',one:false},{t:'',k:'',one:false},{t:'',k:'',one:false}]);
+const filled=()=>dump.filter(d=>d.t.trim());
+function noteHTML(){
+  const f=filled(), n=f.length, marked=f.filter(d=>d.k).length, keep=f.filter(d=>d.k==='keep'), one=f.find(d=>d.one&&d.k==='keep');
+  if(!n)return 'START HERE. Type everything you want to achieve in 2027. One thing per line. Do not judge yet. Use "+ Add a line" for more room.';
+  if(!marked)return n+' SO FAR. Keep writing until you run out of things. When nothing else comes, mark each line KEEP or DROP.';
+  if(marked<n)return marked+' OF '+n+' MARKED. Mark every line Keep or Drop. Drop what you do not truly want.';
+  if(!keep.length)return 'YOU DROPPED ALL '+n+'. Change at least one line to Keep. A goal has to come from somewhere.';
+  if(!one)return 'YOU KEPT '+keep.length+'. Now choose the ONE that would change your life the most this year. Press ONE next to it.';
+  return 'YOUR ONE: '+esc(one.t.trim()).toUpperCase()+'. Good. Everything else waits.';
+}
+function drawNote(){$('dumpNote').innerHTML=noteHTML()}
+function autoOne(){
+  const f=filled(), keeps=f.filter(d=>d.k==='keep'), all=f.length>0&&f.every(d=>d.k);
+  if(all&&keeps.length===1){dump.forEach(d=>{d.one=false;d.auto=false});keeps[0].one=true;keeps[0].auto=true}
+  else dump.forEach(d=>{if(d.auto){d.one=false;d.auto=false}});
+  store.set('gp-dump',dump);
+}
+function drawDump(){
+  autoOne();
+  const allMarked=filled().length>0&&filled().every(d=>d.k);
+  const manyKeeps=filled().filter(d=>d.k==='keep').length>1;
+  $('dump').innerHTML=dump.map((d,i)=>'<div class="di"><input aria-label="Thing I want, line '+(i+1)+'" data-i="'+i+'" value="'+esc(d.t)+'" placeholder="'+(i===0?'Get fit':i===1?'Start a side income':'Learn a new skill')+'"><div class="seg" role="group" aria-label="Keep, drop or choose line '+(i+1)+'"><button type="button" data-i="'+i+'" data-k="keep" aria-pressed="'+(d.k==='keep')+'">Keep</button><button type="button" data-i="'+i+'" data-k="drop" aria-pressed="'+(d.k==='drop')+'">Drop</button>'+(allMarked&&manyKeeps&&d.k==='keep'&&d.t.trim()?'<button type="button" data-i="'+i+'" data-one="1" aria-pressed="'+(!!d.one)+'">ONE</button>':'')+'</div><button type="button" class="del" data-del="'+i+'" aria-label="Delete line '+(i+1)+'" title="Delete this line">\u00d7</button></div>').join('');
+  drawNote();
+}
+$('dump').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){dump[i].t=e.target.value;if(!dump[i].t.trim()){dump[i].k='';dump[i].one=false}autoOne();drawNote();steps()}});
+$('dump').addEventListener('click',e=>{
+  const x=e.target.closest('button[data-del]');
+  if(x){dump.splice(+x.dataset.del,1);if(!dump.length)dump.push({t:'',k:'',one:false});store.set('gp-dump',dump);drawDump();steps();return}
+  const o=e.target.closest('button[data-one]');
+  if(o){const i=+o.dataset.i;const was=dump[i].one;dump.forEach(d=>d.one=false);dump[i].one=!was;store.set('gp-dump',dump);drawDump();steps();return}
+  const b=e.target.closest('button[data-k]');if(!b)return;
+  const d=dump[b.dataset.i];d.k=d.k===b.dataset.k?'':b.dataset.k;if(d.k!=='keep')d.one=false;
+  store.set('gp-dump',dump);drawDump();steps();
+});
+$('addDump').addEventListener('click',()=>{if(dump.length<12){dump.push({t:'',k:'',one:false});store.set('gp-dump',dump);drawDump();$('dump').querySelectorAll('input')[dump.length-1].focus()}});
+/* Step 2 and 3 */
+const F=['goal','unit','now','target','start','end','step'];
+const saved=store.get('gp-f',{});F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]});
+function val(){const o={};F.forEach(k=>o[k]=$(k).value);return o}
+function calc(){
+  const v=val(), now=parseFloat(v.now), tg=parseFloat(v.target), s=new Date(v.start+'T00:00:00'), e=new Date(v.end+'T00:00:00');
+  const ok=!isNaN(now)&&!isNaN(tg)&&!isNaN(s)&&!isNaN(e)&&e>s;
+  const days=ok?Math.round((e-s)/864e5)+1:0, weeks=days/7, mr=days/30.4375, months=Math.abs(mr-Math.round(mr))<0.1?Math.round(mr):mr, gap=ok?tg-now:0;
+  return {v,now,tg,s,e,ok,days,weeks,months,gap};
+}
+function draw(){
+  const c=calc(), v=c.v, u=v.unit.trim();
+  store.set('gp-f',v);
+  $('tNote').textContent=!c.ok?'Check the numbers: the deadline must come after the start date.':c.gap===0?'Your target is where you are now. Set a target that asks something of you.':c.gap<0?'Your target is below where you are now. That is fine if the goal is to cut something, like debt or hours. The pace below shows the cut.':(c.now>0&&c.gap/c.now>10)?'That is more than 10 times where you are now. Bold is good. Check that the first checkpoint still feels possible.':'Good. One goal, one number, one date.';
+  const per=x=>c.ok&&x>0?fmt(c.gap/x):'–';
+  $('nums').innerHTML=[
+    ['Gap to close',c.ok?fmt(c.gap):'–',u,0],
+    ['Each month',per(c.months),u,0],
+    ['Each week',per(c.weeks),u,1],
+    ['Weeks you have',c.ok?fmt(Math.floor(c.weeks)):'–','weeks',0]
+  ].map(n=>'<div class="num'+(n[3]?' hi':'')+'"><small>'+n[0]+'</small><b>'+n[1]+'</b><small>'+esc(n[2])+'</small></div>').join('');
+  /* path chart */
+  const W=640,H=200,L=40,R=20,T=30,B=40;
+  let g='';
+  if(c.ok){
+    const lo=Math.min(c.now,c.tg),hi=Math.max(c.now,c.tg),span=hi-lo||1;
+    const X=f=>L+f*(W-L-R), Y=x=>T+(1-(x-lo)/span)*(H-T-B);
+    g+='<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="var(--line)"/>';
+    g+='<line x1="'+X(0)+'" y1="'+Y(c.now)+'" x2="'+X(1)+'" y2="'+Y(c.tg)+'" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/>';
+    for(let q=0;q<=4;q++){
+      const f=q/4, x=c.now+c.gap*f, d=new Date(+c.s+(c.e-c.s)*f);
+      const lab=q===0?'Now':q===4?'Target':'Q'+q;
+      g+='<circle cx="'+X(f)+'" cy="'+Y(x)+'" r="'+(q===4?7:5)+'" fill="'+(q===4?'var(--acc)':'var(--card)')+'" stroke="var(--acc)" stroke-width="2.5"/>';
+      g+='<text x="'+X(f)+'" y="'+(H-B+18)+'" text-anchor="'+(q===0?'start':q===4?'end':'middle')+'" font-size="12" fill="var(--soft)">'+lab+'</text>';
+      g+='<text x="'+X(f)+'" y="'+(Y(x)-12)+'" text-anchor="'+(q===0?'start':q===4?'end':'middle')+'" font-size="13" font-weight="500" fill="var(--ink)">'+fmt(x)+'</text>';
+    }
+  }
+  $('path').innerHTML=g;
+  card();steps();
+}
+F.forEach(k=>$(k).addEventListener('input',draw));
+
+/* Step 4: wall check */
+const Q=[
+ ['Clear your head','My head is too full to think about this goal clearly.','Your wall is overload. Before you add anything, remove one thing from your week. Space comes first, then the goal.'],
+ ['Become the owner','I wait for permission, approval or the right time before I start.','Your wall is waiting to be picked. Nobody will hand you this goal. Decide that you own it, and act before you feel ready.'],
+ ['Set the target','I am not sure the number I picked is the right one.','Your wall is a fuzzy target. A rough number you commit to beats a perfect number you never pick. Lock it for 90 days, then review.'],
+ ['Test the bet','I want to be sure it will work before I try it.','Your wall is fear of the bet. Make the first test small and cheap, so a fail costs little and teaches a lot.'],
+ ['Run it like a business','I start strong, but I stop tracking after a few weeks.','Your wall is drift. Put one number on a weekly check. What you measure, you keep doing.']
+];
+let ans=store.get('gp-ans',[]);
+$('qs').innerHTML=Q.map((q,i)=>'<div class="q"><span id="ql'+i+'">'+q[1]+'</span><div class="sc" role="group" aria-labelledby="ql'+i+'">'+[1,2,3,4,5].map(n=>'<button type="button" data-q="'+i+'" data-n="'+n+'" aria-pressed="false" aria-label="'+n+'">'+n+'</button>').join('')+'</div></div>').join('');
+function drawQ(){
+  document.querySelectorAll('.sc button').forEach(b=>b.setAttribute('aria-pressed',String(ans[b.dataset.q]==b.dataset.n)));
+  const done=ans.filter(Boolean).length;
+  if(done<5){$('wallOut').innerHTML='<p class="why" style="margin-top:12px">'+done+' of 5 rated.</p>';card();steps();return}
+  const top=Math.max(...ans), idx=ans.indexOf(top);
+  $('wallOut').innerHTML=top<=2?'<div class="wall"><h3>No strong wall today</h3><p style="margin:0">Nothing scored above 2. Good. Check again at your first checkpoint, when the start-of-year energy fades.</p></div>':'<div class="wall"><h3>Your likely wall: '+Q[idx][0]+'</h3><p style="margin:0">'+Q[idx][2]+'</p></div>';
+  card();steps();
+}
+$('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;ans[b.dataset.q]=+b.dataset.n;store.set('gp-ans',ans);drawQ()});
+
+/* Step 5: plan card */
+function wallName(){if(ans.filter(Boolean).length<5)return '';const t=Math.max(...ans);return t<=2?'None strong today':Q[ans.indexOf(t)][0]}
+function cardText(){
+  const c=calc(),v=c.v,u=v.unit.trim(),goal=v.goal.trim()||'my one goal';
+  const date=c.ok?c.e.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'my deadline';
+  return {goal,u,date,c,line:'In 2027 I will '+goal.replace(/^./,m=>m.toLowerCase())+': '+(c.ok?fmt(c.tg):'?')+' '+u+' by '+date+'.'};
+}
+function card(){
+  const t=cardText(), c=t.c, step=$('step').value.trim(), w=wallName();
+  $('pcText').innerHTML='In 2027 I will <b>'+esc(t.goal.replace(/^./,m=>m.toLowerCase()))+'</b>: <b>'+(c.ok?fmt(c.tg):'?')+' '+esc(t.u)+'</b> by <b>'+esc(t.date)+'</b>.';
+  const rows=[['From',c.ok?fmt(c.now)+' '+t.u:'–'],['Pace',c.ok&&c.weeks>0?fmt(c.gap/c.weeks)+' '+t.u+' each week':'–'],['Q1 checkpoint',c.ok?fmt(c.now+c.gap/4)+' '+t.u:'–'],['Likely wall',w||'Rate step 4'],['First step',step||'Add in step 3']];
+  $('pcList').innerHTML=rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>').join('');
+}
+$('copy').addEventListener('click',async()=>{
+  const t=cardText(),c=t.c;
+  const txt=[t.line,'','From: '+(c.ok?fmt(c.now)+' '+t.u:'-'),'Pace: '+(c.ok?fmt(c.gap/c.weeks)+' '+t.u+' each week':'-'),'Q1 checkpoint: '+(c.ok?fmt(c.now+c.gap/4)+' '+t.u:'-'),'Likely wall: '+(wallName()||'-'),'First step: '+($('step').value.trim()||'-'),'','Made with the SoloTRANSFORM 2027 Goal Planner'].join('\n');
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied.'}catch(e){$('copied').textContent='Copy did not work. Select the card text instead.'}
+});
+$('print').addEventListener('click',()=>print());
+
+/* Output you keep: image and calendar file */
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function wrapText(ctx,text,x,y,maxW,lh){const words=String(text).split(/\s+/);let line='';for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,y);line=w;y+=lh}else line=t}ctx.fillText(line,x,y);return y+lh}
+$('png').addEventListener('click',()=>{
+  const t=cardText(),c=t.c,u=t.u,step=$('step').value.trim(),w=wallName();
+  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
+  x.fillStyle='#FAFAF7';x.fillRect(0,0,1080,1350);
+  x.fillStyle='#FF5500';x.fillRect(0,0,1080,16);
+  x.fillStyle='#FF5500';x.font='500 34px Inter,Arial,sans-serif';x.fillText('MY 2027',80,120);
+  x.fillStyle='#1E1E1B';x.font='500 58px Inter,Arial,sans-serif';
+  let y=wrapText(x,t.line,80,220,920,76);
+  y+=30;
+  const rows=[['From',c.ok?fmt(c.now)+' '+u:'-'],['Pace',c.ok&&c.weeks>0?fmt(c.gap/c.weeks)+' '+u+' each week':'-'],['Q1 checkpoint',c.ok?fmt(c.now+c.gap/4)+' '+u:'-'],['Likely wall',w||'-'],['First step',step||'-']];
+  rows.forEach(r=>{x.strokeStyle='#E2DED5';x.lineWidth=2;x.beginPath();x.moveTo(80,y);x.lineTo(1000,y);x.stroke();y+=50;x.fillStyle='#6B6B64';x.font='500 28px Inter,Arial,sans-serif';x.fillText(r[0],80,y);x.fillStyle='#1E1E1B';x.font='500 34px Inter,Arial,sans-serif';y=wrapText(x,r[1],360,y,640,44)+14});
+  x.fillStyle='#6B6B64';x.font='500 26px Inter,Arial,sans-serif';x.fillText('Made with the SoloTRANSFORM 2027 Goal Planner',80,1290);
+  cv.toBlob(b=>{if(b){saveBlob(b,'my-2027-plan.png');$('copied').textContent='Image saved.'}else $('copied').textContent='Image did not work. Use Print instead.'},'image/png');
+});
+$('ics').addEventListener('click',()=>{
+  const t=cardText(),c=t.c;
+  if(!c.ok){$('copied').textContent='Fix the dates in step 3 first.';return}
+  const p2=n=>String(n).padStart(2,'0'), d8=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const esc2=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  let ev='';
+  for(let q=1;q<=4;q++){
+    const d=new Date(+c.s+(c.e-c.s)*q/4), nd=new Date(+d+864e5), val=c.now+c.gap*q/4;
+    const name=q===4?'Deadline':'Q'+q+' checkpoint';
+    ev+='BEGIN:VEVENT\r\nUID:gp-'+d8(c.s)+'-q'+q+'@solotransform\r\nDTSTAMP:'+stamp+'\r\nDTSTART;VALUE=DATE:'+d8(d)+'\r\nDTEND;VALUE=DATE:'+d8(nd)+'\r\nSUMMARY:'+esc2('Review my goal: '+name)+'\r\nDESCRIPTION:'+esc2('Goal: '+t.goal+'\nWhere I should be: '+fmt(val)+' '+t.u+'\nLikely wall: '+(wallName()||'-')+'\nFirst step: '+($('step').value.trim()||'-'))+'\r\nBEGIN:VALARM\r\nTRIGGER:-PT15H\r\nACTION:DISPLAY\r\nDESCRIPTION:Goal review tomorrow\r\nEND:VALARM\r\nEND:VEVENT\r\n';
+  }
+  saveBlob(new Blob(['BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//SoloTRANSFORM//Goal Planner//EN\r\nCALSCALE:GREGORIAN\r\n'+ev+'END:VCALENDAR\r\n'],{type:'text/calendar'}),'my-2027-goal-reviews.ics');
+  $('copied').textContent='Calendar file saved. Open it to add 4 review dates.';
+});
+
+/* clear all (two clicks, no pop-up) */
+$('again').addEventListener('click',()=>{if(!$('clr').dataset.arm){}$('clr').scrollIntoView({behavior:'smooth',block:'center'});$('clr').click()});
+let clrT=0;
+$('clr').addEventListener('click',()=>{
+  if(!clrT){$('clr').textContent='Click again to clear';clrT=setTimeout(()=>{clrT=0;$('clr').textContent='Clear all'},3500);return}
+  clearTimeout(clrT);clrT=0;$('clr').textContent='Clear all';
+  ['gp-dump','gp-f','gp-ans'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  dump=[{t:'',k:'',one:false},{t:'',k:'',one:false},{t:'',k:'',one:false}];ans=[];autoGoal='';
+  const dv={goal:'',unit:'',now:'0',target:'0',start:'2027-01-01',end:'2027-12-31',step:''};
+  F.forEach(k=>$(k).value=dv[k]);
+  drawDump();draw();drawQ();$('copied').textContent='';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* next-step buttons */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('button[data-go]');if(!g)return;
+  if(g.dataset.go==='s2'){const one=dump.find(d=>d.one&&d.k==='keep');if(one&&!$('goal').value.trim()){$('goal').value=one.t.trim();draw()}}
+  const t=$(g.dataset.go);t.scrollIntoView({behavior:'smooth',block:'start'});
+  const f={s2:'target',s3:'step'}[g.dataset.go];if(f)setTimeout(()=>$(f).focus({preventScroll:true}),400);
+});
+
+/* goal follows the ONE from step 1 */
+let autoGoal='';
+function syncGoal(){
+  const one=dump.find(d=>d.one&&d.k==='keep'&&d.t.trim()), g=$('goal'), n=$('gNote');
+  if(one){
+    const t=one.t.trim();
+    if(!autoGoal&&g.value===t)autoGoal=t;
+    if(!g.value.trim()||g.value===autoGoal){if(g.value!==t){g.value=t;store.set('gp-f',val());card()}autoGoal=t}
+  }else if(autoGoal&&g.value===autoGoal){g.value='';autoGoal='';store.set('gp-f',val());card()}
+  if(!g.value.trim()){n.hidden=false;n.textContent='NO GOAL YET. Go back to step 1 and press ONE next to the line that matters most. It will fill in here. Or type your goal below.'}
+  else if(autoGoal&&g.value===autoGoal){n.hidden=false;n.textContent='FILLED IN FROM YOUR ONE IN STEP 1. Change it here if you want.'}
+  else n.hidden=true;
+}
+/* step chips */
+function steps(){
+  syncGoal();
+  const c=calc(), li=$('steps').children;
+  const d=[dump.some(x=>x.one&&x.k==='keep'&&x.t.trim()),!!$('goal').value.trim()&&c.ok&&c.gap!==0,!!$('step').value.trim(),ans.filter(Boolean).length===5,false];
+  d[4]=d[1]&&d[2]&&d[3];
+  [...li].forEach((l,i)=>l.classList.toggle('done',d[i]));
+  document.querySelector('[data-go="s2"]').hidden=!d[0];
+  document.querySelector('[data-go="s3"]').hidden=!d[1];
+  document.querySelector('[data-go="s4"]').hidden=!d[2];
+  document.querySelector('[data-go="s5"]').hidden=!d[3];
+}
+addEventListener('claude:export',e=>e.detail.setRows('#qs',Q.map((q,i)=>({Wall:q[0],Statement:q[1],Rating:ans[i]??''}))));
+drawDump();draw();drawQ();
+</script>
+</body></html>
