@@ -362,23 +362,22 @@ drawDump();draw();drawQ();
 </script>
 <script>
 /* Usage counts for Cloudflare Web Analytics: started, finished, kept.
-   The address changes for a moment so the step is counted as a page view.
-   Nothing the visitor types is put in the address. */
+   Each step loads a small empty page in a hidden frame, which is counted as a page view.
+   Nothing the visitor types is sent. */
 (()=>{
-  const home=location.pathname+location.search+location.hash;
-  const base=location.pathname.replace(/index\.html$/,'').replace(/\/?$/,'/');
-  const seen={};let back=0;
+  const seen={};
   function count(name){
     if(seen[name])return;seen[name]=1;
-    history.pushState(null,'',base+name+'/');
-    clearTimeout(back);back=setTimeout(()=>history.replaceState(null,'',home),500);
+    const f=document.createElement('iframe');
+    f.src=name+'/';f.title='';f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.style.display='none';
+    document.body.appendChild(f);
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
-    const rated=b.dataset.q!=null&&ans.filter(Boolean).length===5;
-    if(b.dataset.go==='s2')count('started');
-    if(b.dataset.go==='s5'||rated){count('started');setTimeout(()=>count('finished'),seen.finished?0:600)}
-    if(['copy','print','png','ics'].includes(b.id))setTimeout(()=>count('kept'),600);
+    const done=b.dataset.go==='s5'||(b.dataset.q!=null&&ans.filter(Boolean).length===5);
+    if(b.dataset.go==='s2'||done)count('started');
+    if(done)count('finished');
+    if(['copy','print','png','ics'].includes(b.id))count('kept');
   });
 })();
 </script>
